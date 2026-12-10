@@ -1,27 +1,58 @@
 from abc import ABC, abstractmethod
 from datetime import date
+import uuid
+
+CATEGORIES = [
+    "Electricity", "Gas", "Water", "Internet", "Mobile",
+    "Tuition Fee", "Rent", "Entertainment", "Other",
+]
 
 
 class Expense(ABC):
-    """Abstract base class for all expenses."""
+    """Abstract base class. Direct object nahi ban sakta."""
 
-    def __init__(self, name, amount, due_date, category):
+    def __init__(self, name, amount, due_date, category, expense_id=None):
+        self._validate(name, amount, due_date)
+        self.expense_id = expense_id or uuid.uuid4().hex[:8]
         self.name = name
-        self.amount = amount
-        self.due_date = due_date  # "YYYY-MM-DD" string
+        self.amount = float(amount)
+        self.due_date = due_date          # "YYYY-MM-DD" string
         self.category = category
+
+    @staticmethod
+    def _validate(name, amount, due_date):
+        if not str(name).strip():
+            raise ValueError("Name khali nahi ho sakta.")
+        if float(amount) <= 0:
+            raise ValueError("Amount 0 se zyada hona chahiye.")
+        date.fromisoformat(due_date)      # galat date par ValueError
 
     @abstractmethod
     def get_priority(self):
-        """Return priority number (higher = more important)."""
+        """Higher number = zyada zaroori."""
         pass
 
+    def update(self, name, amount, due_date, category):
+        self._validate(name, amount, due_date)
+        self.name = name
+        self.amount = float(amount)
+        self.due_date = due_date
+        self.category = category
+
     def days_left(self):
-        due = date.fromisoformat(self.due_date)
-        return (due - date.today()).days
+        return (date.fromisoformat(self.due_date) - date.today()).days
+
+    def status(self):
+        left = self.days_left()
+        if left < 0:
+            return "Overdue"
+        if left <= 3:
+            return "Due soon"
+        return "Upcoming"
 
     def to_dict(self):
         return {
+            "expense_id": self.expense_id,
             "type": self.__class__.__name__,
             "name": self.name,
             "amount": self.amount,
@@ -32,9 +63,21 @@ class Expense(ABC):
 
 class Bill(Expense):
     def get_priority(self):
-        return 10  # essential
+        return 10  # zaroori
 
 
 class Subscription(Expense):
     def get_priority(self):
-        return 3  # can be cut
+        return 3   # cut ho sakti hai
+
+
+def expense_from_dict(data):
+    """Dictionary se sahi class ka object banata hai (factory function)."""
+    classes = {"Bill": Bill, "Subscription": Subscription}
+    cls = classes.get(data.get("type"))
+    if cls is None:
+        raise ValueError(f"Unknown expense type: {data.get('type')}")
+    return cls(
+        data["name"], data["amount"], data["due_date"],
+        data["category"], data.get("expense_id"),
+    )

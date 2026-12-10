@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "expense_id": "3b74db6e",
+        "type": "Subscription",
+        "name": "btao is ke summary",
+        "amount": 200.0,
+        "due_date": "2026-12-10",
+        "category": "Rent"
+    },
+    {
+        "expense_id": "6c713ebc",
+        "type": "Bill",
+        "name": "kb",
+        "amount": 30.0,
+        "due_date": "2026-12-10",
+        "category": "Electricity"
+    }
+]
