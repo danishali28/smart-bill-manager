@@ -36,7 +36,10 @@ html,body,.stApp,.stApp *{font-family:'Plus Jakarta Sans',system-ui,-apple-syste
 .card{position:relative;flex:0 0 80%;scroll-snap-align:start;border-radius:26px;padding:20px;min-height:176px;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .card.lime{background:linear-gradient(135deg,#bff55c,#a6e43f)}
 .card.lav{background:linear-gradient(135deg,#c4c0f8,#a9a4ee)}
+.card.dark{background:linear-gradient(135deg,#2a2a2e,#17171a);color:#fff}
+.card.dark .tag{background:var(--lime);color:var(--ink)}
 .card::after{content:"";position:absolute;right:-70px;bottom:-95px;width:230px;height:230px;border-radius:50%;box-shadow:0 0 0 30px rgba(0,0,0,.045),0 0 0 62px rgba(0,0,0,.035)}
+.card.dark::after{box-shadow:0 0 0 30px rgba(255,255,255,.03),0 0 0 62px rgba(255,255,255,.025)}
 .card>*{position:relative;z-index:1}
 .tag{align-self:flex-start;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.4px;padding:6px 14px;border-radius:8px}
 .mid{font-size:18px;font-weight:700;margin:14px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -59,11 +62,12 @@ html,body,.stApp,.stApp *{font-family:'Plus Jakarta Sans',system-ui,-apple-syste
 .ramt{text-align:right;flex:none}
 .ramt b{display:block;font-size:16px;font-weight:700;color:#111}
 .ramt small{font-size:12px;font-weight:600}
-.ok{color:#8e8e93}.warn{color:#d98a00}.bad{color:#e5484d}
+.ok{color:#8e8e93}.warn{color:#d98a00}.bad{color:#e5484d}.good{color:#2e9e4f}
 .row.dark{border-color:var(--line)}
 .row.dark .ico{background:var(--s2)}
 .row.dark .rinfo b,.row.dark .ramt b{color:#fff}
-.row.dark .warn{color:var(--amber)}.row.dark .bad{color:var(--red)}
+.row.dark .warn{color:var(--amber)}.row.dark .bad{color:var(--red)}.row.dark .good{color:var(--lime)}
+.row.dark .ramt b.in{color:var(--lime)}
 .empty{padding:26px 0;text-align:center;color:#8e8e93;font-size:14px}
 
 /* ---------- analytics ---------- */
@@ -109,8 +113,8 @@ html,body,.stApp,.stApp *{font-family:'Plus Jakarta Sans',system-ui,-apple-syste
 .stTabs [role="tab"][aria-selected="true"]{background:var(--lime)!important}
 .stTabs [role="tab"][aria-selected="true"] p{color:var(--ink)!important;font-weight:700}
 .stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"],.stTabs .react-aria-SelectionIndicator{display:none!important}
-.stButton>button,.stFormSubmitButton>button{background:var(--lime)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;font-weight:700!important;padding:.55rem 1.5rem!important}
-.stButton>button p,.stFormSubmitButton>button p{color:var(--ink)!important}
+.stButton>button,.stFormSubmitButton>button,.stDownloadButton>button{background:var(--lime)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;font-weight:700!important;padding:.55rem 1.5rem!important}
+.stButton>button p,.stFormSubmitButton>button p,.stDownloadButton>button p{color:var(--ink)!important}
 .stButton>button:disabled{opacity:.35}
 [data-testid="stForm"]{background:var(--s1);border:1px solid #232326!important;border-radius:22px;padding:18px}
 [data-testid="stMetric"]{background:var(--s1);border:1px solid #232326;border-radius:20px;padding:14px 16px}

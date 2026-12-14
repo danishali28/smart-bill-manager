@@ -2,26 +2,34 @@ from datetime import date
 
 
 class ExpenseAnalytics:
-    """Dashboard ke saare hisab-kitab yahan hain (UI se alag)."""
+    """Dashboard ke saare hisab-kitab yahan hain (UI se alag).
+    Default me sirf PENDING (unpaid) expenses ginte hain."""
 
     def __init__(self, expenses):
         self.expenses = list(expenses)
 
-    def filtered(self, kind="all"):
+    def _select(self, kind, include_paid=False):
+        items = self.expenses if include_paid else [e for e in self.expenses if not e.paid]
         if kind == "bill":
-            return [e for e in self.expenses if e.__class__.__name__ == "Bill"]
+            return [e for e in items if e.__class__.__name__ == "Bill"]
         if kind == "sub":
-            return [e for e in self.expenses if e.__class__.__name__ == "Subscription"]
+            return [e for e in items if e.__class__.__name__ == "Subscription"]
         if kind == "overdue":
-            return [e for e in self.expenses if e.days_left() < 0]
-        return list(self.expenses)
+            return [e for e in items if e.days_left() < 0]
+        return list(items)
+
+    def filtered(self, kind="all"):
+        if kind == "paid":
+            return [e for e in self.expenses if e.paid]
+        return self._select(kind)
 
     @staticmethod
     def total(items):
         return sum(e.amount for e in items)
 
     def upcoming(self, limit=5, kind="all"):
-        return sorted(self.filtered(kind), key=lambda e: e.due_date)[:limit]
+        newest_first = kind == "paid"
+        return sorted(self.filtered(kind), key=lambda e: e.due_date, reverse=newest_first)[:limit]
 
     @staticmethod
     def next_due(items):
@@ -29,7 +37,7 @@ class ExpenseAnalytics:
         return min(future, key=lambda e: e.due_date) if future else None
 
     def alert_count(self, days=3):
-        return len([e for e in self.expenses if e.days_left() <= days])
+        return len([e for e in self._select("all") if e.days_left() <= days])
 
     @staticmethod
     def _shift(year, month, delta):
@@ -38,12 +46,12 @@ class ExpenseAnalytics:
 
     def _month_total(self, kind, year, month):
         return sum(
-            e.amount for e in self.filtered(kind)
+            e.amount for e in self._select(kind, include_paid=True)
             if (int(e.due_date[:4]), int(e.due_date[5:7])) == (year, month)
         )
 
     def monthly_totals(self, kind="all", back=4, ahead=2):
-        """[(month_label, total, is_current_month), ...] - 7 months by default."""
+        """[(month_label, total, is_current_month), ...] - paid + unpaid dono."""
         today = date.today()
         result = []
         for delta in range(-back, ahead + 1):

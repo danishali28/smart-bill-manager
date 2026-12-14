@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from models.expense import CATEGORIES
+from storage.file_manager import StorageError
 
 
 def _to_dataframe(items):
@@ -16,6 +17,7 @@ def _to_dataframe(items):
             "Due Date": e.due_date,
             "Days Left": e.days_left(),
             "Status": e.status(),
+            "Paid On": e.paid_date or "",
             "Category": e.category,
             "Priority": e.get_priority(),
         }
@@ -47,6 +49,11 @@ def render(expenses, fm, flash):
             m3.metric("Overdue", int((df["Status"] == "Overdue").sum()))
             st.dataframe(df.drop(columns=["ID"]), hide_index=True)
 
+            report = df.drop(columns=["ID"]).to_csv(index=False).encode("utf-8")
+            st.download_button("Download CSV report", report,
+                               file_name=f"bill_report_{date.today().isoformat()}.csv",
+                               mime="text/csv")
+
     with tab_edit:
         if not expenses:
             st.info("Edit ya delete karne ke liye pehle expense add karo.")
@@ -73,13 +80,16 @@ def render(expenses, fm, flash):
                 fm.save(expenses)
                 flash("Changes save ho gaye.")
                 st.rerun()
-            except ValueError as err:
+            except (ValueError, StorageError) as err:
                 st.error(str(err))
 
         st.divider()
         confirm = st.checkbox("Haan, is expense ko delete karna hai", key=f"confirm_{chosen_id}")
         if st.button("Delete", disabled=not confirm):
-            expenses[:] = [e for e in expenses if e.expense_id != chosen_id]
-            fm.save(expenses)
-            flash("Expense delete ho gaya.")
-            st.rerun()
+            try:
+                expenses[:] = [e for e in expenses if e.expense_id != chosen_id]
+                fm.save(expenses)
+                flash("Expense delete ho gaya.")
+                st.rerun()
+            except StorageError as err:
+                st.error(str(err))

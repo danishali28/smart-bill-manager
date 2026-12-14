@@ -3,6 +3,7 @@ from datetime import date
 import streamlit as st
 
 from models.expense import Bill, Subscription, CATEGORIES
+from storage.file_manager import StorageError
 
 
 def render(expenses, fm, flash):
@@ -18,9 +19,14 @@ def render(expenses, fm, flash):
     if submitted:
         try:
             cls = Bill if kind == "Bill" else Subscription
-            expenses.append(cls(name.strip(), amount, due.isoformat(), category))
-            fm.save(expenses)
+            item = cls(name.strip(), amount, due.isoformat(), category)
+            expenses.append(item)
+            try:
+                fm.save(expenses)
+            except StorageError:
+                expenses.remove(item)      # save na ho to list se bhi hata do
+                raise
             flash(f"'{name.strip()}' add ho gaya.")
             st.rerun()
-        except ValueError as err:
+        except (ValueError, StorageError) as err:
             st.error(str(err))
