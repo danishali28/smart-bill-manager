@@ -1,0 +1,17 @@
+{
+    "balance": 19000.0,
+    "history": [
+        {
+            "kind": "out",
+            "amount": 1000.0,
+            "note": "Paid kj",
+            "date": "2026-12-14 13:23"
+        },
+        {
+            "kind": "in",
+            "amount": 20000.0,
+            "note": "Money added",
+            "date": "2026-12-14 13:22"
+        }
+    ]
+}
