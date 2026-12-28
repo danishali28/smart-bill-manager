@@ -8,5 +8,68 @@
         "category": "Rent",
         "paid": true,
         "paid_date": "2026-12-14"
+    },
+    {
+        "expense_id": "99303eca",
+        "type": "Bill",
+        "name": "netflix",
+        "amount": 2000.0,
+        "due_date": "2026-12-21",
+        "category": "Internet",
+        "paid": true,
+        "paid_date": "2026-12-21"
+    },
+    {
+        "expense_id": "fd77f2c1",
+        "type": "Bill",
+        "name": "jk",
+        "amount": 15000.0,
+        "due_date": "2026-12-28",
+        "category": "Electricity",
+        "paid": false,
+        "paid_date": null
+    },
+    {
+        "expense_id": "9d7df153",
+        "type": "Bill",
+        "name": "op",
+        "amount": 3000.0,
+        "due_date": "2026-12-28",
+        "category": "Electricity",
+        "paid": true,
+        "paid_date": "2026-12-28"
+    },
+    {
+        "expense_id": "5d7ef5af",
+        "type": "Subscription",
+        "name": "Netflix",
+        "amount": 1500.0,
+        "due_date": "2026-12-28",
+        "category": "Electricity",
+        "paid": false,
+        "paid_date": null,
+        "priority": 1
+    },
+    {
+        "expense_id": "a8d7dc66",
+        "type": "Subscription",
+        "name": "Spotify",
+        "amount": 700.0,
+        "due_date": "2026-12-28",
+        "category": "Internet",
+        "paid": true,
+        "paid_date": "2026-12-28",
+        "priority": 2
+    },
+    {
+        "expense_id": "3f2e3427",
+        "type": "Subscription",
+        "name": "Gym",
+        "amount": 2000.0,
+        "due_date": "2026-12-28",
+        "category": "Electricity",
+        "paid": false,
+        "paid_date": null,
+        "priority": 4
     }
 ]

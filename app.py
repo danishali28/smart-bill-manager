@@ -3,7 +3,7 @@ import streamlit as st
 from storage.file_manager import FileManager
 from ui import components as ui
 from ui.styles import CSS
-from views import add, analytics, home, manage, pay
+from views import add, analytics, home, manage, optimizer, pay
 from views import wallet as wallet_view
 
 USER_NAME = "Danish Ali"   # apna naam yahan badal sakte ho
@@ -23,11 +23,6 @@ wallet = st.session_state.wallet
 
 def flash(message):
     st.session_state["flash"] = message
-
-
-def info_page(title, lines):
-    body = "".join(f"<div class='empty'>{line}</div>" for line in lines)
-    st.markdown(f'<div class="page-title">{title}</div>{body}', unsafe_allow_html=True)
 
 
 PAGES = ("home", "analytics", "manage", "add", "pay", "wallet", "optimizer")
@@ -51,8 +46,7 @@ elif page == "pay":
 elif page == "wallet":
     wallet_view.render(wallet, fm, flash)
 elif page == "optimizer":
-    info_page("Savings Optimizer", ["Ye page Sprint 4 me banega.",
-                                    "Budget daalo, aur system batayega kaunsa kharcha cut karna hai."])
+    optimizer.render(expenses, wallet)
 else:
     home.render(expenses, wallet, USER_NAME)
 

@@ -7,6 +7,9 @@ CATEGORIES = [
     "Tuition Fee", "Rent", "Entertainment", "Other",
 ]
 
+IMPORTANCE_LEVELS = [1, 2, 3, 4, 5]
+IMPORTANCE_LABELS = {1: "1 - Kam zaroori", 2: "2", 3: "3 - Normal", 4: "4", 5: "5 - Bohat zaroori"}
+
 
 class Expense(ABC):
     """Abstract base class. Direct object nahi ban sakta."""
@@ -78,8 +81,25 @@ class Bill(Expense):
 
 
 class Subscription(Expense):
+    """Importance 1 (kam zaroori) se 5 (bohat zaroori). User khud chunta hai, default 3."""
+
+    def __init__(self, name, amount, due_date, category,
+                 expense_id=None, paid=False, paid_date=None, priority=3):
+        super().__init__(name, amount, due_date, category, expense_id, paid, paid_date)
+        self.set_priority(priority)
+
+    def set_priority(self, value):
+        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 5:
+            raise ValueError("Importance 1 se 5 ke beech honi chahiye.")
+        self.priority = value
+
     def get_priority(self):
-        return 3   # cut ho sakti hai
+        return self.priority   # Bill se hamesha kam (Bill = 10), isliye cut ho sakti hai
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["priority"] = self.priority
+        return data
 
 
 def expense_from_dict(data):
@@ -89,7 +109,8 @@ def expense_from_dict(data):
     cls = classes.get(data.get("type"))
     if cls is None:
         raise ValueError(f"Unknown expense type: {data.get('type')}")
-    return cls(
-        data["name"], data["amount"], data["due_date"], data["category"],
-        data.get("expense_id"), data.get("paid", False), data.get("paid_date"),
-    )
+    args = (data["name"], data["amount"], data["due_date"], data["category"],
+            data.get("expense_id"), data.get("paid", False), data.get("paid_date"))
+    if cls is Subscription:
+        return cls(*args, priority=data.get("priority", 3))   # purani file me priority na ho to 3
+    return cls(*args)

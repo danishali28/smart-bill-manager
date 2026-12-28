@@ -1,0 +1,113 @@
+digraph SmartBillManager {
+  graph [rankdir=BT, bgcolor="white", fontname="Helvetica", nodesep=0.6, ranksep=1.0, pad=0.4, splines=spline,
+         label=<<B>Smart Bill &amp; Subscription Manager - UML Class Diagram</B>>, labelloc=t, fontsize=20];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#333333"];
+
+  Expense [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF2FF">
+      <TR><TD ALIGN="CENTER"><I>&lt;&lt;abstract&gt;&gt;</I><BR/><B><I>Expense</I></B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ expense_id: str<BR/>+ name: str<BR/>+ amount: float<BR/>+ due_date: str<BR/>+ category: str<BR/>+ paid: bool<BR/>+ paid_date: str</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT"><I>+ get_priority(): int  {abstract}</I><BR/>+ update(name, amount, due_date, category)<BR/>+ mark_paid()<BR/>+ days_left(): int<BR/>+ status(): str<BR/>+ to_dict(): dict</TD></TR>
+    </TABLE>>];
+
+  Bill [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F1FADF">
+      <TR><TD ALIGN="CENTER"><B>Bill</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">&nbsp;</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ get_priority(): int   (returns 10)</TD></TR>
+    </TABLE>>];
+
+  Subscription [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F1FADF">
+      <TR><TD ALIGN="CENTER"><B>Subscription</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ priority: int  (1 to 5)</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ set_priority(value)<BR/>+ get_priority(): int<BR/>+ to_dict(): dict</TD></TR>
+    </TABLE>>];
+
+  Wallet [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF4DD">
+      <TR><TD ALIGN="CENTER"><B>Wallet</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">- __balance: float   (private)<BR/>+ history: list</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ get_balance(): float<BR/>+ add_money(amount, note)<BR/>+ pay(amount, note)<BR/>+ to_dict(): dict<BR/>+ from_dict(data): Wallet</TD></TR>
+    </TABLE>>];
+
+  ExpenseAnalytics [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EEFF">
+      <TR><TD ALIGN="CENTER"><B>ExpenseAnalytics</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ expenses: list</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ filtered(kind): list<BR/>+ total(items): float<BR/>+ upcoming(limit, kind): list<BR/>+ next_due(items)<BR/>+ alert_count(days): int<BR/>+ monthly_totals(kind): list<BR/>+ month_change(): float</TD></TR>
+    </TABLE>>];
+
+  Optimizer [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFE9EC">
+      <TR><TD ALIGN="CENTER"><B>Optimizer</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">&nbsp;</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ suggest_cuts(expenses, budget): OptimizationResult<BR/>- _check_budget(budget): float</TD></TR>
+    </TABLE>>];
+
+  OptimizationResult [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFE9EC">
+      <TR><TD ALIGN="CENTER"><I>&lt;&lt;dataclass&gt;&gt;</I><BR/><B>OptimizationResult</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ budget: float<BR/>+ total: float<BR/>+ cuts: list<BR/>+ kept: list<BR/>+ saved: float<BR/>+ new_total: float<BR/>+ feasible: bool<BR/>+ shortfall: float</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT">+ needs_cuts: bool   (property)</TD></TR>
+    </TABLE>>];
+
+  FileManager [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F7F4">
+      <TR><TD ALIGN="CENTER"><B>FileManager</B></TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ filepath: str<BR/>+ wallet_path: str<BR/>+ warnings: list</TD></TR>
+      <HR/>
+      <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ save(expenses)<BR/>+ load(): list<BR/>+ save_wallet(wallet)<BR/>+ load_wallet(): Wallet<BR/>- _read(path)<BR/>- _write(path, data)</TD></TR>
+    </TABLE>>];
+
+  InsufficientBalanceError [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EEEEEE">
+      <TR><TD><B>InsufficientBalanceError</B></TD></TR></TABLE>>];
+  StorageError [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EEEEEE">
+      <TR><TD><B>StorageError</B></TD></TR></TABLE>>];
+  Exception [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FAFAFA">
+      <TR><TD><I>Exception</I>  (Python built-in)</TD></TR></TABLE>>];
+
+  // Inheritance: hollow triangle
+  edge [arrowhead=empty, style=solid];
+  Bill -> Expense;
+  Subscription -> Expense;
+  InsufficientBalanceError -> Exception;
+  StorageError -> Exception;
+
+  // Aggregation: hollow diamond on the whole
+  edge [arrowhead=none, arrowtail=odiamond, dir=back, style=solid];
+  ExpenseAnalytics -> Expense [label=" 0..*  analyses", headlabel="", taillabel=""];
+  OptimizationResult -> Expense [label=" cuts / kept  0..*"];
+
+  // Dependency: dashed open arrow
+  edge [arrowhead=vee, arrowtail=none, dir=forward, style=dashed];
+  Optimizer -> Expense [label=" reads priority"];
+  Optimizer -> OptimizationResult [label=" creates"];
+  FileManager -> Expense [label=" saves / loads"];
+  FileManager -> Wallet [label=" saves / loads"];
+  FileManager -> StorageError [label=" raises"];
+  Wallet -> InsufficientBalanceError [label=" raises"];
+
+  {rank=same; Bill; Subscription;}
+  {rank=same; Wallet; FileManager;}
+  {rank=same; InsufficientBalanceError; StorageError;}
+}
