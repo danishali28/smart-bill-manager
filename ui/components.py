@@ -153,6 +153,33 @@ def banner(change):
             f'<small>{text}</small></div>{icon("chevron", 24)}</a>')
 
 
+def optimizer_verdict(result):
+    if not result.needs_cuts:
+        cls, title = "ok", "Budget theek hai"
+        text = f"Total {money(result.total)} aapke budget {money(result.budget)} ke andar hai. Koi cut nahi chahiye."
+    elif result.feasible:
+        n = len(result.cuts)
+        cls, title = "cut", f"{n} subscription{'s' if n > 1 else ''} cut karo"
+        text = f"{money(result.saved)} bachenge. Naya total {money(result.new_total)} budget ke andar aa jayega."
+    else:
+        cls, title = "bad", "Sirf cut se kaam nahi chalega"
+        text = (f"Saari subscriptions hatane ke baad bhi {money(result.shortfall)} zyada hain, "
+                "kyunke Bills zaroori hain aur cut nahi hote. Budget badhao ya Wallet me paise add karo.")
+    return f'<div class="verdict {cls}"><b>{title}</b><small>{text}</small></div>'
+
+
+def optimizer_row(expense, action):
+    """action: 'cut' ya 'keep'."""
+    emoji = CATEGORY_EMOJI.get(expense.category, "📦")
+    p = expense.get_priority()
+    level = f"Importance {p}/5" if p < 10 else "Bill • Zaroori"
+    label, cls = ("Cut", "bad") if action == "cut" else ("Keep", "good")
+    return (f'<div class="row dark"><div class="ico">{emoji}</div>'
+            f'<div class="rinfo"><b>{escape(expense.name)}</b>'
+            f'<small>{level} • {fmt_date(expense.due_date)}</small></div>'
+            f'<div class="ramt"><b>{money(expense.amount)}</b><small class="{cls}">{label}</small></div></div>')
+
+
 def _smooth_path(points):
     path = f"M{points[0][0]:.1f},{points[0][1]:.1f}"
     for i in range(len(points) - 1):

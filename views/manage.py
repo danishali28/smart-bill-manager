@@ -3,7 +3,7 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
-from models.expense import CATEGORIES
+from models.expense import CATEGORIES, IMPORTANCE_LEVELS, IMPORTANCE_LABELS, Subscription
 from storage.file_manager import StorageError
 
 
@@ -72,10 +72,16 @@ def render(expenses, fm, flash):
             new_amount = st.number_input("Amount (Rs)", min_value=0.0, step=100.0, value=float(target.amount))
             new_due = st.date_input("Due date", value=date.fromisoformat(target.due_date))
             new_cat = st.selectbox("Category", CATEGORIES, index=cat_index)
+            new_importance = None
+            if isinstance(target, Subscription):
+                new_importance = st.selectbox("Importance", IMPORTANCE_LEVELS, index=target.priority - 1,
+                                              format_func=lambda v: IMPORTANCE_LABELS[v])
             save_clicked = st.form_submit_button("Save Changes")
 
         if save_clicked:
             try:
+                if new_importance is not None:
+                    target.set_priority(new_importance)
                 target.update(new_name.strip(), new_amount, new_due.isoformat(), new_cat)
                 fm.save(expenses)
                 flash("Changes save ho gaye.")

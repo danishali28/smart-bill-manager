@@ -24,6 +24,8 @@ html,body,.stApp,.stApp *{font-family:'Plus Jakarta Sans',system-ui,-apple-syste
 .pill{display:flex;align-items:center;gap:10px;background:var(--s2);color:#fff!important;border-radius:999px;padding:8px 20px 8px 8px;font-weight:600;font-size:15px}
 .pill .pi{width:36px;height:36px;border-radius:50%;background:#2c2c2f;display:grid;place-items:center}
 .pill.sq{padding:8px}
+.pill{white-space:nowrap}
+@media (max-width:480px){.pill.opt{padding:8px}.pill.opt .pl{display:none}}
 
 /* ---------- section heading ---------- */
 .sh{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
@@ -94,6 +96,17 @@ html,body,.stApp,.stApp *{font-family:'Plus Jakarta Sans',system-ui,-apple-syste
 .banner small{font-size:13px;font-weight:500;opacity:.75}
 .metrics{display:none;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .metrics .stat b{font-size:26px}
+
+/* ---------- optimizer ---------- */
+.verdict{border-radius:22px;padding:18px 20px;margin:4px 0 16px}
+.verdict b{display:block;font-size:20px;font-weight:800;margin-bottom:4px}
+.verdict small{display:block;font-size:14px;font-weight:500;line-height:1.45;opacity:.85}
+.verdict.ok{background:linear-gradient(120deg,#bff55c,#a6e43f);color:var(--ink)}
+.verdict.cut{background:linear-gradient(120deg,#c4c0f8,#a9a4ee);color:var(--ink)}
+.verdict.bad{background:#2a1618;border:1px solid #5a2a2e;color:#fff}
+.hint{color:var(--mut);font-size:13px;line-height:1.5;margin:4px 0 14px}
+.hint a{color:var(--lime)!important}
+.stats.four{margin-top:6px}
 
 /* ---------- navigation ---------- */
 .nav{--nb:#fff;--nf:#8e8e93;--na:#0f3d24;position:fixed;left:0;right:0;bottom:0;z-index:999;display:flex;justify-content:space-around;align-items:flex-end;background:var(--nb);padding:12px 8px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.35)}

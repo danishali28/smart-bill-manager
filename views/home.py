@@ -19,7 +19,7 @@ def render(expenses, wallet, user_name):
     <div class="actions">
       <a class="pill" href="?page=add" target="_self"><span class="pi">{ui.icon("arrow_up_right", 18)}</span>Add Bill</a>
       <a class="pill" href="?page=pay" target="_self"><span class="pi">{ui.icon("card", 18)}</span>Pay</a>
-      <a class="pill sq" href="?page=manage" target="_self"><span class="pi">{ui.icon("grid", 18)}</span></a>
+      <a class="pill opt" href="?page=optimizer" target="_self" aria-label="Optimize"><span class="pi">{ui.icon("sparkle", 18)}</span><span class="pl">Optimize</span></a>
     </div>
     <div class="home-grid">
       <div>

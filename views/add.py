@@ -2,7 +2,7 @@ from datetime import date
 
 import streamlit as st
 
-from models.expense import Bill, Subscription, CATEGORIES
+from models.expense import Bill, Subscription, CATEGORIES, IMPORTANCE_LEVELS, IMPORTANCE_LABELS
 from storage.file_manager import StorageError
 
 
@@ -14,12 +14,16 @@ def render(expenses, fm, flash):
         amount = st.number_input("Amount (Rs)", min_value=0.0, step=100.0)
         due = st.date_input("Due date", value=date.today())
         category = st.selectbox("Category", CATEGORIES)
+        importance = st.selectbox("Importance (sirf Subscription ke liye)", IMPORTANCE_LEVELS, index=2,
+                                  format_func=lambda v: IMPORTANCE_LABELS[v])
         submitted = st.form_submit_button("Add Expense")
 
     if submitted:
         try:
-            cls = Bill if kind == "Bill" else Subscription
-            item = cls(name.strip(), amount, due.isoformat(), category)
+            if kind == "Bill":
+                item = Bill(name.strip(), amount, due.isoformat(), category)
+            else:
+                item = Subscription(name.strip(), amount, due.isoformat(), category, priority=importance)
             expenses.append(item)
             try:
                 fm.save(expenses)
