@@ -4,6 +4,26 @@ from models.analytics import ExpenseAnalytics
 from ui import components as ui
 
 
+def _getting_started(expenses, wallet):
+    """Naye user ke liye 3 chhote steps. Teeno ho jayein to card gayab."""
+    steps = [
+        ("Add your first bill", bool(expenses), "?page=add"),
+        ("Add money to your wallet", bool(wallet.history), "?page=wallet"),
+        ("Mark a bill as paid", any(e.paid for e in expenses), "?page=pay"),
+    ]
+    done = sum(1 for _, ok, _ in steps if ok)
+    if done == len(steps):
+        return ""
+    rows = "".join(
+        f'<a class="gs-r{" done" if ok else ""}" href="{link}" target="_self">'
+        f'<span class="gs-c">&#10003;</span>{label}<span class="go">&rsaquo;</span></a>'
+        for label, ok, link in steps
+    )
+    pct = round(done / len(steps) * 100)
+    return (f'<div class="gs"><div class="gs-h"><b>Getting started</b><span>{done}/{len(steps)}</span></div>'
+            f'<div class="gs-bar"><i style="width:{pct}%"></i></div>{rows}</div>')
+
+
 def render(expenses, wallet, user_name):
     a = ExpenseAnalytics(expenses)
     bills, subs = a.filtered("bill"), a.filtered("sub")
@@ -34,6 +54,7 @@ def render(expenses, wallet, user_name):
           {ui.metric_tile(soon, "Due in 3 days")}
           {ui.metric_tile(len(pending), "Pending expenses")}
         </div>
+        {_getting_started(expenses, wallet)}
       </div>
       <div class="sheet">
         <div class="grab"></div>
