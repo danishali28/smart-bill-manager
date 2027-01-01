@@ -26,11 +26,9 @@ def flash(message):
 
 
 PAGES = ("home", "analytics", "manage", "add", "pay", "wallet", "optimizer", "welcome")
-if st.query_params.get("onboarded") == "1":
-    welcome.mark_seen(fm)                 # Skip / Get Started dabane ke baad yaad rakho
 page = st.query_params.get("page")
-if page is None:                          # seedha app kholi: pehli baar welcome, warna home
-    page = "home" if welcome.already_seen(fm) else "welcome"
+if page is None:                          # seedha app kholi: hamesha welcome se start
+    page = "welcome"
 if page not in PAGES:
     page = "home"
 
