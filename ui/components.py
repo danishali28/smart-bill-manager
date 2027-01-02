@@ -19,6 +19,8 @@ ICONS = {
     "wallet": '<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2"/>',
     "chevron": '<path d="M9 6l6 6-6 6"/>',
     "card": '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',
+    "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     "lock": '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     "logout": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
     "repeat": '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
@@ -75,8 +77,45 @@ def top_bar(user_name, alerts):
     badge = f'<span class="badge">{alerts}</span>' if alerts else ""
     return (f'<div class="top"><div><div class="hello">{greeting()}</div>'
             f'<div class="uname">{escape(user_name)}</div></div>'
-            f'<div class="top-r"><a class="bell" href="?page=analytics&amp;f=overdue" target="_self">{icon("bell", 22)}{badge}</a>'
-            f'<a class="bell out" href="?page=logout" target="_self" aria-label="Logout" title="Logout">{icon("logout", 20)}</a></div></div>')
+            f'<div class="top-r"><a class="bell" href="?page=analytics&amp;f=overdue" target="_self">{icon("bell", 22)}{badge}</a></div></div>')
+
+
+def drawer(user, active, overdue=0, demo=False):
+    """Side menu (right side se khulta hai). Bina JavaScript ke, checkbox + label (CSS) se chalta hai."""
+    initial = escape(user.name.strip()[:1].upper() or "?")
+
+    def link(key, label, ic, extra=""):
+        cls = "drw-i on" if key == active else "drw-i"
+        return f'<a class="{cls}" href="?page={key}" target="_self"><b>{icon(ic, 21)}</b><span>{label}</span>{extra}</a>'
+
+    alert_badge = f'<em>{overdue}</em>' if overdue else ""
+    demo_box = ('<div class="drw-demo"><b>Demo account</b>Ye sample data hai. Apna account banane ke liye '
+                'Logout karke Sign up karo.</div>') if demo else ""
+    return f"""
+    <div class="drw">
+      <input type="checkbox" id="drwchk" class="drw-chk" aria-label="Menu">
+      <label for="drwchk" class="drw-btn" title="Menu">{initial}</label>
+      <label for="drwchk" class="drw-scrim" aria-hidden="true"></label>
+      <nav class="drw-panel">
+        <div class="drw-user"><div class="drw-av">{initial}</div>
+          <div><div class="drw-name">{escape(user.name)}</div><div class="drw-mail">{"Demo mode" if demo else escape(user.email)}</div></div></div>
+        {demo_box}
+        <div class="drw-sec">Main</div>
+        {link("home", "Home", "home")}
+        {link("manage", "Bills &amp; Subscriptions", "list")}
+        {link("analytics", "Analytics", "chart")}
+        {link("wallet", "Wallet", "wallet")}
+        <div class="drw-sec">Tools</div>
+        {link("optimizer", "Savings Optimizer", "sparkle")}
+        {link("add", "Add expense", "plus")}
+        {link("pay", "Pay a bill", "card")}
+        <a class="drw-i" href="?page=analytics&amp;f=overdue" target="_self"><b>{icon("bell", 21)}</b><span>Overdue alerts</span>{alert_badge}</a>
+        <div class="drw-sec">Account</div>
+        {link("profile", "Profile &amp; security", "shield")}
+        {link("about", "Help &amp; About", "info")}
+        <a class="drw-i out" href="?page=logout" target="_self"><b>{icon("logout", 21)}</b><span>Log out</span></a>
+      </nav>
+    </div>"""
 
 
 def nav(active):

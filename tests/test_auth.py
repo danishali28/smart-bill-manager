@@ -122,6 +122,37 @@ class AuthTests(unittest.TestCase):
         with open(self.auth.users_path) as f:
             self.assertNotIn(user.email, json.load(f))
 
+    def test_change_password(self):
+        token = self.signup()
+        user = self.auth.user_from_token(token)
+        other = self.auth.login("ali@gmail.com", "secret1")                 # doosra device
+        with self.assertRaises(AuthError):
+            self.auth.change_password(user, "wrong", "newpass1")
+        with self.assertRaises(AuthError):
+            self.auth.change_password(user, "secret1", "secret1")
+        with self.assertRaises(AuthError):
+            self.auth.change_password(user, "secret1", "123")
+        self.auth.change_password(user, "secret1", "newpass1", keep_token=token)
+        self.assertTrue(self.auth.login("ali@gmail.com", "newpass1"))
+        with self.assertRaises(AuthError):
+            self.auth.login("ali@gmail.com", "secret1")
+        self.assertIsNotNone(self.auth.user_from_token(token))              # yeh device login rehta hai
+        self.assertIsNone(self.auth.user_from_token(other))                 # doosra device logout
+
+    def test_rename(self):
+        token = self.signup()
+        user = self.auth.user_from_token(token)
+        with self.assertRaises(AuthError):
+            self.auth.rename(user, " A ")
+        self.auth.rename(user, "Ali Raza")
+        self.assertEqual(self.auth.user_from_token(token).name, "Ali Raza")
+
+    def test_is_demo(self):
+        demo = self.auth.user_from_token(self.auth.start_demo())
+        real = self.auth.user_from_token(self.signup())
+        self.assertTrue(self.auth.is_demo(demo))
+        self.assertFalse(self.auth.is_demo(real))
+
     def test_user_round_trip(self):
         user = User.create("Ali Khan", "Ali@Gmail.com", "secret1")
         again = User.from_dict(user.to_dict())

@@ -72,6 +72,34 @@ class AuthManager:
         self._clear_failures(key)
         return self.start_session(user)
 
+    # ---------- profile ----------
+    def rename(self, user, new_name):
+        if len(str(new_name or "").strip()) < 2:
+            raise AuthError("Please enter your name (at least 2 letters).")
+        user.name = new_name.strip()
+        self._save_user(user)
+
+    def change_password(self, user, current, new, keep_token=None):
+        if not user.check_password(current):
+            raise AuthError("Your current password is incorrect.")
+        if new == current:
+            raise AuthError("New password must be different from the current one.")
+        User.validate(user.name, user.email, new)
+        user.salt = secrets.token_hex(16)
+        user.password_hash = User.hash_password(new, user.salt)
+        self._save_user(user)
+        sessions = self._live_sessions()            # baqi devices logout ho jate hain, yeh wala nahi
+        kept = {t: s for t, s in sessions.items() if s["email"] != user.email or t == keep_token}
+        self._write(self.sessions_path, kept)
+
+    def _save_user(self, user):
+        raw = self._read(self.users_path)
+        raw[user.email] = user.to_dict()
+        self._write(self.users_path, raw)
+
+    def is_demo(self, user):
+        return user.email.endswith(DEMO_DOMAIN)
+
     # ---------- demo mode ----------
     def start_demo(self):
         """Har demo ka apna naya account banta hai (sample data ke saath), purane demo accounts saaf ho jate hain."""

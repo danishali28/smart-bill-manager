@@ -3,7 +3,8 @@ import streamlit as st
 from storage.auth import AuthManager
 from ui import components as ui
 from ui.styles import CSS
-from views import add, analytics, home, manage, optimizer, pay, welcome
+from models.analytics import ExpenseAnalytics
+from views import about, add, analytics, home, manage, optimizer, pay, profile, welcome
 from views import auth as auth_view
 from views import wallet as wallet_view
 
@@ -14,7 +15,7 @@ st.markdown("<style>" + CSS + "</style>", unsafe_allow_html=True)
 auth = AuthManager()
 
 PUBLIC = ("welcome", "login", "signup")          # bina login ke khulne wale pages
-PAGES = ("home", "analytics", "manage", "add", "pay", "wallet", "optimizer", "logout", "demo") + PUBLIC
+PAGES = ("home", "analytics", "manage", "add", "pay", "wallet", "optimizer", "logout", "demo", "profile", "about") + PUBLIC
 
 page = st.query_params.get("page")
 if page is None:                                  # seedha app kholi: hamesha welcome se start
@@ -64,6 +65,9 @@ def flash(message):
     st.session_state["flash"] = message
 
 
+overdue = len(ExpenseAnalytics(expenses).filtered("overdue"))
+st.markdown(ui.clean(ui.drawer(user, page, overdue, auth.is_demo(user))), unsafe_allow_html=True)
+
 for warning in st.session_state.pop("load_warnings", []):
     st.warning(warning)
 if "flash" in st.session_state:
@@ -81,8 +85,12 @@ elif page == "wallet":
     wallet_view.render(wallet, fm, flash)
 elif page == "optimizer":
     optimizer.render(expenses, wallet)
+elif page == "profile":
+    profile.render(user, expenses, auth, flash, token)
+elif page == "about":
+    about.render()
 else:
     home.render(expenses, wallet, user.name)
 
-nav_key = "manage" if page == "pay" else page
+nav_key = "manage" if page == "pay" else page          # profile/about par koi tab active nahi
 st.markdown(ui.clean(ui.nav(nav_key)), unsafe_allow_html=True)
