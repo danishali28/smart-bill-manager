@@ -235,4 +235,79 @@ html,body,.stApp,.stApp *{font-family:'Plus Jakarta Sans',system-ui,-apple-syste
 .wl-cta{grid-column:1;grid-row:3;max-width:360px}
 .wl-h{font-size:64px;margin-top:0}
 }
+
+/* ---------- login / signup ---------- */
+.top-r{display:flex;gap:10px;align-items:center}
+.bell.out{background:var(--s2)}
+.stApp:has(.au){background:radial-gradient(120% 70% at 50% 0%,#17604a 0%,#0c3326 48%,#06170f 100%)!important}
+.stApp:has(.au) .block-container{max-width:460px!important;padding:1.4rem 1.4rem 2rem!important}
+.au-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px;color:#fff;margin-bottom:22px}
+.au-brand svg{width:36px;height:36px;filter:drop-shadow(0 6px 14px rgba(182,242,74,.3))}
+.au.from-up .au-brand,.au-seg.from-up,.au-hd.from-up,.au-trust.from-up,.au-demo.from-up{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.au-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:4px;margin-bottom:26px}
+.au-seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:var(--lime);box-shadow:0 6px 18px rgba(182,242,74,.3)}
+.au-seg.signup i{left:50%}
+.au-seg.signup.from-r i{animation:auPillR .5s cubic-bezier(.3,.9,.3,1)}
+.au-seg.login.from-l i{animation:auPillL .5s cubic-bezier(.3,.9,.3,1)}
+.au-seg a{position:relative;z-index:1;text-align:center;padding:12px 0;font-weight:700;font-size:15px;color:#a9c0b4!important;transition:color .25s ease}
+.au-seg a.on{color:#0c2a1e!important}
+.au-steps{display:flex;align-items:center;gap:14px;color:#cfe3d8;font-size:13px;font-weight:600;margin-bottom:10px}
+.au-bars{flex:1;display:flex;gap:6px}
+.au-bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+.au-bars i.on{background:var(--lime)}
+.au-hd{margin:2px 0 22px}
+.au-h1{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.8px;color:#fff}
+.au-p{margin-top:8px;color:#a9c0b4;font-size:16px;line-height:1.45}
+.au-note{color:#8fa399;font-size:13px;margin:-4px 0 4px}
+
+/* form */
+.stApp:has(.au) [data-testid="stForm"]{background:transparent!important;border:0!important;padding:0!important}
+.stApp:has(.au) [data-testid="stForm"] [data-testid="stVerticalBlock"]{gap:16px}
+.stApp:has(.au) .stTextInput label p{font-size:13px!important;font-weight:700!important;color:#cfe3d8!important;letter-spacing:.2px}
+.stApp:has(.au) [data-baseweb="input"],.stApp:has(.au) [data-baseweb="base-input"]{background:rgba(6,23,15,.55)!important;border:1.5px solid rgba(255,255,255,.14)!important;border-radius:14px!important;min-height:56px;transition:border-color .2s ease,box-shadow .25s ease}
+.stApp:has(.au) [data-baseweb="input"]:focus-within{border-color:var(--lime)!important;box-shadow:0 0 0 4px rgba(182,242,74,.16)}
+.stApp:has(.au) .stTextInput input{color:#fff!important;font-size:16px!important;height:56px;padding-left:48px!important;background-repeat:no-repeat!important;background-position:16px center!important;background-size:20px!important}
+.stApp:has(.au) .stTextInput input[aria-label="Email"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238fa399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m4 8 8 6 8-6'/%3E%3C/svg%3E")!important}
+.stApp:has(.au) .stTextInput input[aria-label="Password"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238fa399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='3'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")!important}
+.stApp:has(.au) .stTextInput input[aria-label="Your name"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238fa399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E")!important}
+.stApp:has(.au) .stTextInput input::placeholder{color:#6f8a7c!important;opacity:1}
+.stApp:has(.au) .stTextInput button{color:#8fa399!important;overflow:hidden;width:38px;max-width:38px}
+[data-testid="InputInstructions"]{display:none!important}
+.stApp:has(.au) .stFormSubmitButton>button{width:100%;height:56px;margin-top:4px;border-radius:14px!important;font-size:17px!important;background:var(--lime)!important;box-shadow:0 10px 28px rgba(182,242,74,.22);transition:transform .18s ease,box-shadow .25s ease,filter .2s ease}
+.stApp:has(.au) .stFormSubmitButton>button:active{transform:scale(.98)}
+@media (hover:hover){.stApp:has(.au) .stFormSubmitButton>button:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(182,242,74,.34);filter:brightness(1.04)}}
+.stApp:has(.au) [data-testid="stElementContainer"]:has([data-testid="stFormSubmitButton"]),.stApp:has(.au) [data-testid="stElementContainer"]:has([data-testid="stFormSubmitButton"]) div,.stApp:has(.au) [data-testid="stFormSubmitButton"],.stApp:has(.au) [data-testid="stFormSubmitButton"]>button{width:100%!important}
+.stApp:has(.au) [data-testid="stBaseButton-tertiary"]{background:transparent!important;border:0!important;color:#cfe3d8!important;padding:4px 0!important;min-height:0;margin-bottom:8px}
+.stApp:has(.au) [data-testid="stBaseButton-tertiary"] p{color:#cfe3d8!important;font-weight:600}
+.au-err{margin:14px 0 0;padding:13px 16px;border-radius:14px;background:rgba(255,92,92,.14);border:1px solid rgba(255,92,92,.4);color:#ffc2c2;font-size:14px;font-weight:600;animation:auShake .5s cubic-bezier(.36,.07,.19,.97) both}
+.au-trust{display:flex;align-items:center;justify-content:center;gap:8px;color:#8fa399;font-size:13px;margin-top:18px;text-align:center}
+.au-or{display:flex;align-items:center;gap:12px;color:#7d9287;font-size:13px;margin:22px 0 16px}
+.au-or::before,.au-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.au-demo{display:block;text-align:center;padding:16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);color:#fff!important;font-weight:700;font-size:16px;transition:background .2s ease,border-color .2s ease,transform .18s ease}
+@media (hover:hover){.au-demo:hover{background:rgba(255,255,255,.07);border-color:var(--lime);transform:translateY(-2px)}}
+.au-demo:active{transform:scale(.98)}
+
+/* login <-> signup: slide */
+.au.from-r .au-brand,.au-hd.from-r,.au-trust.from-r,.au-demo.from-r,.stApp:has(.au.from-r) [data-testid="stForm"],.stApp:has(.au.from-r) .au-steps{animation:auInR .55s cubic-bezier(.2,.8,.2,1) both}
+.au.from-l .au-brand,.au-hd.from-l,.au-trust.from-l,.au-demo.from-l,.stApp:has(.au.from-l) [data-testid="stForm"],.stApp:has(.au.from-l) .au-steps{animation:auInL .55s cubic-bezier(.2,.8,.2,1) both}
+.au.from-r .au-brand,.au.from-l .au-brand{animation:none}
+.stApp:has(.au.from-up) [data-testid="stForm"]{animation:rise .65s cubic-bezier(.2,.7,.2,1) .08s both}
+.stApp:has(.au) [data-testid="stForm"]{animation-delay:.06s}
+
+/* success screen */
+.au-ok{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(100% 60% at 50% 35%,#17604a 0%,#0c3326 50%,#06170f 100%);animation:auFade .35s ease both}
+.au-tick{animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both;filter:drop-shadow(0 14px 30px rgba(182,242,74,.4))}
+.au-tick .c{stroke:var(--lime);stroke-width:2.6;stroke-dasharray:145;stroke-dashoffset:145;animation:auDraw .7s ease .15s forwards}
+.au-tick .t{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:auDraw .45s ease .7s forwards}
+.au-ok-h{font-size:30px;font-weight:800;letter-spacing:-.6px;color:#fff;margin-top:14px;animation:rise .6s ease .6s both;text-align:center;padding:0 20px}
+.au-ok-p{color:#bcd3c6;font-size:16px;animation:rise .6s ease .75s both}
+
+@keyframes auInR{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes auInL{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+@keyframes auPillR{from{left:4px}to{left:50%}}
+@keyframes auPillL{from{left:50%}to{left:4px}}
+@keyframes auShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+@keyframes auDraw{to{stroke-dashoffset:0}}
+@keyframes auFade{from{opacity:0}to{opacity:1}}
+@media (min-width:960px){.stApp:has(.au) .block-container{margin-top:5vh;padding:2.2rem 2.4rem 2.4rem!important;background:rgba(6,23,15,.45);border:1px solid rgba(255,255,255,.08);border-radius:28px;backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(0,0,0,.35)}}
 """

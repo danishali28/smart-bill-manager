@@ -1,5 +1,8 @@
+import re
 from datetime import date, datetime
 from html import escape
+
+import streamlit as st
 
 ICONS = {
     "home": '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -16,6 +19,8 @@ ICONS = {
     "wallet": '<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2"/>',
     "chevron": '<path d="M9 6l6 6-6 6"/>',
     "card": '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/>',
+    "lock": '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    "logout": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
     "repeat": '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
 }
 
@@ -25,9 +30,18 @@ CATEGORY_EMOJI = {
 }
 
 
+_PAGE_LINK = re.compile(r'href="(\?page=[^"]*)"')
+
+
 def clean(html):
-    """Streamlit markdown me khali lines / indent HTML tod dete hain, isliye saaf karo."""
-    return "\n".join(line.strip() for line in html.splitlines() if line.strip())
+    """Streamlit markdown me khali lines / indent HTML tod dete hain, isliye saaf karo.
+    Login ke baad har andar ke link me session token (t=...) bhi jor deta hai, taake page
+    badalne par user logout na ho."""
+    text = "\n".join(line.strip() for line in html.splitlines() if line.strip())
+    token = st.session_state.get("tok", "")
+    if token:
+        text = _PAGE_LINK.sub(lambda m: f'href="{m.group(1)}&amp;t={token}"', text)
+    return text
 
 
 def icon(name, size=22):
@@ -61,7 +75,8 @@ def top_bar(user_name, alerts):
     badge = f'<span class="badge">{alerts}</span>' if alerts else ""
     return (f'<div class="top"><div><div class="hello">{greeting()}</div>'
             f'<div class="uname">{escape(user_name)}</div></div>'
-            f'<a class="bell" href="?page=analytics&amp;f=overdue" target="_self">{icon("bell", 22)}{badge}</a></div>')
+            f'<div class="top-r"><a class="bell" href="?page=analytics&amp;f=overdue" target="_self">{icon("bell", 22)}{badge}</a>'
+            f'<a class="bell out" href="?page=logout" target="_self" aria-label="Logout" title="Logout">{icon("logout", 20)}</a></div></div>')
 
 
 def nav(active):

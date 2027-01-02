@@ -25,9 +25,9 @@ def render(expenses, wallet):
 
     left, right = st.columns(2, gap="large")
     with left:
-        st.markdown('<div class="hint">Budget daalo. System sabse kam zaroori subscriptions pehle cut karne ka '
+        st.markdown(ui.clean('<div class="hint">Budget daalo. System sabse kam zaroori subscriptions pehle cut karne ka '
                     'mashwara dega. Bills zaroori hain, wo kabhi cut nahi hote. Subscription ki importance '
-                    '<a href="?page=manage" target="_self">Bills &rarr; Edit</a> me badal sakte ho.</div>',
+                    '<a href="?page=manage" target="_self">Bills &rarr; Edit</a> me badal sakte ho.</div>'),
                     unsafe_allow_html=True)
         budget = st.number_input("Is mahine ka budget (Rs)", min_value=0.0, step=500.0,
                                  value=float(default_budget),

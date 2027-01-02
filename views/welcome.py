@@ -1,32 +1,6 @@
-import json
-import os
-
 import streamlit as st
 
 from ui import components as ui
-
-# ---------- "pehli baar" yaad rakhne ke liye chhoti file ----------
-def _flag_path(fm):
-    return os.path.join(os.path.dirname(fm.filepath) or ".", "settings.json")
-
-
-def already_seen(fm):
-    try:
-        with open(_flag_path(fm), "r") as f:
-            return bool(json.load(f).get("onboarded"))
-    except (OSError, ValueError, AttributeError):
-        return False
-
-
-def mark_seen(fm):
-    path = _flag_path(fm)
-    try:
-        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        with open(path, "w") as f:
-            json.dump({"onboarded": True}, f)
-    except OSError:
-        pass   # zaroori nahi: na ho saka to welcome dobara dikh jayegi
-
 
 # ---------- app logo (splash) ----------
 _LOGO = """
@@ -68,7 +42,7 @@ _LOCK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="cu
 _SLIDES = {
     1: ("Your Bills,", "Under Control", "Track every bill and subscription in one simple place.", "Get Started"),
     2: ("Never Miss", "A Due Date", "Get alerts before bills are due and pay straight from your wallet.", "Next"),
-    3: ("Save On", "Subscriptions", "Set a budget and the optimizer tells you which subscriptions to cut.", "Open Dashboard"),
+    3: ("Save On", "Subscriptions", "Set a budget and the optimizer tells you which subscriptions to cut.", "Continue"),
 }
 
 
@@ -78,11 +52,11 @@ def render(slide_param):
     except (TypeError, ValueError):
         n = 1
     line1, line2, text, button = _SLIDES[n]
-    nxt = "?page=home&onboarded=1" if n == 3 else f"?page=welcome&s={n + 1}"
+    nxt = "?page=login&d=r" if n == 3 else f"?page=welcome&s={n + 1}"
     bars = "".join(f'<i class="{"on" if i <= n else ""}"></i>' for i in (1, 2, 3))
     art = _ART[n]
     splash = f'<div class="wl-splash"><div class="wl-logo">{_LOGO}</div><div class="wl-name">Smart Bill Manager</div></div>' if n == 1 else ""
-    trust = f'<div class="wl-trust">{_LOCK} Your data stays on your device</div>' if n == 1 else ""
+    trust = f'<div class="wl-trust">{_LOCK} Simple, private bill tracking</div>' if n == 1 else ""
 
     html = f"""
     {splash}
@@ -90,7 +64,7 @@ def render(slide_param):
       <div class="wl-top">
         <span>0{n} / 03</span>
         <div class="wl-bars">{bars}</div>
-        <a class="wl-skip" href="?page=home&onboarded=1" target="_self">Skip</a>
+        <a class="wl-skip" href="?page=login&d=r" target="_self">Skip</a>
       </div>
       <div class="wl-text">
         <div class="wl-h">{line1}<br><span>{line2}</span></div>
